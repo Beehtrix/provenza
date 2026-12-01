@@ -99,13 +99,15 @@ def _assert_locks_active_admins_first(statements):
     locking = [i for i, s in enumerate(statements) if "FOR UPDATE" in s]
     assert locking, statements
     first = locking[0]
-    assert "users.role" in statements[first] and "users.status" in statements[first]
+    assert "users.role" in statements[first]
+    assert "users.status" in statements[first]
     assert "ORDER BY users.id" in statements[first]
     target_reads = [
         i for i, s in enumerate(statements) if "users.org_id =" in s and "users.id =" in s
         and "FOR UPDATE" not in s
     ]
-    assert target_reads and first < target_reads[-1]
+    assert target_reads
+    assert first < target_reads[-1]
 
 
 @pytest.mark.asyncio

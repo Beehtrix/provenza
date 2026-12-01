@@ -206,4 +206,5 @@ async def test_a_disabled_admin_does_not_make_the_idp_able_to_switch_off_the_las
     assert r.status_code == 200, r.text
     r = await client.patch(f"{S}/Users/{org_and_users['admin'].id}", json={"Operations": [
         {"op": "replace", "path": "active", "value": False}]}, headers=_h(token))
-    assert r.status_code == 409 and r.json()["scimType"] == "mutability"
+    assert r.status_code == 409
+    assert r.json()["scimType"] == "mutability"
